@@ -26,13 +26,23 @@ One column, centred, read top to bottom: **cover → what's playing → controls
 | Desktop | Mobile |
 |---|---|
 | ![Player desktop](player-desktop.png) | ![Player mobile](player-mobile.png) |
+| ![Player desktop, night](player-desktop-night.png) | ![Player mobile, night](player-mobile-night.png) |
 
 - **Cover first, with a little shine.** Large rounded poster with a deep shadow; the subscribe button sits as a
   translucent pill on the lower edge of the cover – it belongs to the show, not to the episode controls.
 - **Current chapter above the controls**, in the accent colour.
 - **Chapter and skip buttons are always visible** (not only while playing), the play button is the clear centre.
-- **Labelled tabs** as pill buttons; the active one is filled. On phones they become a row of four equal buttons
-  with icon above label, and the play button turns into a round icon-only button.
+- **Labelled tabs** as pill buttons with one consistent set of line icons; the active one is filled. On phones they
+  become a row of equal buttons with icon above label, and the play button turns into a round icon-only button.
+- **The cover is a play/pause target.** Tapping it starts playback, tapping again pauses (the subscribe pill on it
+  keeps its own action). While playing the cover grows a little with a soft spring and a deeper shadow, on pause it
+  settles back – see the screenshots below. With `prefers-reduced-motion` it changes size without animation.
+- **Optional link tab.** The site adds a "Shownotes" tab in the middle of the bar where it makes sense (the player is
+  not on the episode's own page). It is a normal link, not a panel – a slot for site links in the tab bar would cover it.
+
+| Paused | Playing |
+|---|---|
+| ![Paused](player-desktop.png) | ![Playing](player-playing.png) |
 
 Code in this branch: [`apps/player/src/templates/variant-cover.html`](../../apps/player/src/templates/variant-cover.html),
 registered as variant `cover`, plus a Histoire story *Player/Templates/Cover*.
@@ -47,6 +57,8 @@ registered as variant `cover`, plus a Histoire story *Player/Templates/Cover*.
 |---|---|
 | ![Share](tab-share.png) | ![Files](tab-files.png) |
 
+At night the same panels as dark cards: ![Share, night](tab-share-night.png)
+
 - White rounded card inside the player instead of a full-width dark block, round close button.
 - **Chapters:** calm rows with hover, the progress of the running chapter as a soft accent fill.
 - **Transcript:** serif body text for reading, round search field.
@@ -58,11 +70,39 @@ These panels are **not yet ported** into the player components – the theme ove
 outside (see [`reference/pwp-couch.css`](reference/pwp-couch.css)). Porting them would touch
 `packages/components` / the tab components and should be discussed first (see open questions).
 
-## 4. Subscribe dialog
+## 4. Night mode
 
-| Desktop | Mobile |
+| Day | Night |
 |---|---|
-| ![Subscribe desktop](subscribe-desktop.png) | ![Subscribe mobile](subscribe-mobile.png) |
+| ![Day](player-desktop.png) | ![Night](player-desktop-night.png) |
+
+- **When:** the device is in dark mode (`prefers-color-scheme: dark`) **or** the page itself shows night
+  (couch-blog.de uses real sunrise/sunset for its header sky). The site decides and passes night tokens.
+- **How:** the theme tokens are swapped before the player starts (dark `alt` background, light `contrast`, a pale
+  blue `brandDark` for the play button, warmer `brand`) – see [`reference/theme-glue.js`](reference/theme-glue.js).
+  Everything the tokens do not reach (tab pills, panels, the subscribe dialog) gets `html.cb-night` rules.
+- **The cover stays the same image.** No second artwork per episode: at night it only gets "moonlight" – a cool
+  glow instead of the warm shadow, a fine light edge and about 10 % less brightness.
+- **No white flash:** the page reserves the player area in the player's background colour and fades the iframe in
+  once its CSS is loaded (fallback after 3 s).
+
+Inside the player this could become a `theme.night` token set plus an option `nightMode: 'auto' | 'system' | false`.
+
+## 5. Sleep timer
+
+![Sleep timer](sleep-timer.png) ![Sleep timer, night](sleep-timer-night.png)
+
+A moon pill next to the speed control. Each tap steps through **off → 15 → 30 → 45 → 60 min → end of chapter**.
+The countdown only runs while playing. When it ends, the volume fades out over ~8 s, playback pauses and the
+volume is restored; "end of chapter" pauses as soon as the next chapter starts. Screen readers hear the remaining
+time via `aria-label`. Reference implementation from outside the player: [`reference/pwp-sleep.js`](reference/pwp-sleep.js)
+– inside the player it would be a small `sleep-timer` component using the playback state of the store.
+
+## 6. Subscribe dialog
+
+| Desktop | Mobile | Night |
+|---|---|---|
+| ![Subscribe desktop](subscribe-desktop.png) | ![Subscribe mobile](subscribe-mobile.png) | ![Subscribe, night](subscribe-desktop-night.png) |
 
 Ported in this branch (`apps/subscribe-button`):
 
@@ -76,7 +116,7 @@ Ported in this branch (`apps/subscribe-button`):
 The screenshots show the theme version on Web Player 5.13 (where the colours are fixed in CSS); the ported
 version uses the configured theme tokens.
 
-## 5. What is in this branch
+## 7. What is in this branch
 
 | Change | Where | State |
 |---|---|---|
@@ -85,15 +125,23 @@ version uses the configured theme tokens.
 | Subscribe dialog redesign | `apps/subscribe-button/src/**` | ported, builds |
 | `SUBSCRIBE_HINT` | `apps/subscribe-button/lang/*.ts` | added |
 | Light tab panels, toggle, tab pills on mobile | `design-proposals/couch/reference/pwp-couch.css` | reference only |
+| Night mode, moonlit cover, growing cover, tap to play | `reference/pwp-couch.css`, `reference/theme-glue.js` | reference only |
+| Line icons, link tab | `reference/pwp-couch.html` | reference only |
+| Sleep timer | `reference/pwp-sleep.js`, `reference/pwp-couch.html` | reference only |
 | Original theme template and CSS | `design-proposals/couch/reference/` | reference only |
 
 `pnpm --filter @podlove/subscribe-button build` and `pnpm --filter @podlove/player build` succeed
 (Node 22, pnpm 8). Not yet checked visually in Histoire.
 
-## 6. Open questions
+## 8. Open questions
 
 1. Is a new variant (`cover`) welcome, or should the XL template evolve instead?
 2. Should tab triggers get an official label slot/prop (the template currently puts text into the trigger slot)?
 3. Light panels: new theme tokens (e.g. panel background) or a variant of the tab components?
 4. Is the subscribe button on the cover acceptable, or should it stay a separate control?
 5. Mobile: is a round, icon-only play button acceptable for accessibility (it keeps its `title`/`aria-label`)?
+6. Night mode: a second token set in the theme config, or should sites keep swapping tokens themselves?
+7. Sleep timer: welcome as a component? Fixed steps (15/30/45/60/chapter) or configurable?
+8. Cover as play target: fine for touch, but should it also get `role="button"` and keyboard focus, or is the
+   play button enough for keyboard users?
+9. A slot for site links in the tab bar (e.g. "Shownotes" to the episode page)?

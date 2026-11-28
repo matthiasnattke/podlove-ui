@@ -24,3 +24,19 @@
 .list button[title="Copy Podcast Feed"] { height: 46px; padding: 0 24px !important; border-radius: 999px !important; background: #1E3F66 !important; font-size: 15px !important; }
 .list button[title="Copy Podcast Feed"]:hover { background: #E2611B !important; }
 @media (max-width: 520px) { .list > div { padding: 22px !important; border-radius: 20px !important; } .list ul { grid-template-columns: 1fr; } }
+/* Nachtmodus (gesetzt vom Theme, wenn der Player dunkel ist) */
+html.cb-night .list { background: rgba(4, 10, 22, .62) !important; }
+html.cb-night .list > div { background: #132743 !important; color: #E8EEF5; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
+html.cb-night .list h1 { color: #E8EEF5; }
+html.cb-night .list h1::after, html.cb-night .list .text-base > div:first-child { color: #A9B9CC; }
+html.cb-night .list button[title="Close"], html.cb-night .list button[title^="Go back"] { background: rgba(255, 255, 255, .08); color: #E8EEF5; }
+html.cb-night .list button[title="Close"]:hover { background: #9CC2F0; color: #0E2440; }
+html.cb-night .list .divider { background: rgba(200, 222, 255, .14) !important; }
+html.cb-night .list ul li a, html.cb-night .list a[aria-label="Podcast Feed"] { background: rgba(255, 255, 255, .07); color: #E8EEF5; }
+html.cb-night .list ul li a:hover { background: rgba(255, 255, 255, .13) !important; }
+html.cb-night .list button[title="Copy Podcast Feed"] { background: #9CC2F0 !important; color: #0E2440 !important; }
+html.cb-night .list button[title="Copy Podcast Feed"]:hover { background: #F3A06B !important; }
+/* App-Symbole sind dunkle Bilder: nachts auf einem hellen Plättchen */
+html.cb-night .list ul li a span:first-child { display: grid; place-items: center; width: 36px !important; height: 36px; border-radius: 10px; background: #E8EEF5; }
+html.cb-night .list ul li a span:first-child img, html.cb-night .list ul li a span:first-child svg { width: 26px; height: 26px; }
+html.cb-night .list ul li a > svg { color: #E8EEF5; opacity: .6; }
