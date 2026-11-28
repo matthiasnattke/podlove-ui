@@ -152,3 +152,6 @@ html.cb-night [data-test=tab-share--playtime] > span:first-child:has(svg), html.
 html.cb-night .couch-sleep { border-color: #9CC2F0; color: #9CC2F0; }
 html.cb-night .couch-sleep:hover { background: rgba(156, 194, 240, .14); }
 html.cb-night .couch-sleep.is-on { background: #9CC2F0; color: #0E2440; }
+/* Englische Fassung (/en/): eigene Beschriftungen auf Englisch. */
+html.cb-en [data-test=tab-share--channels--link] a::after { content: "Copy link"; }
+html.cb-en [data-test=tab-share--channels--mail] a::after { content: "Email"; }

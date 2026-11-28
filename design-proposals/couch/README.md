@@ -119,6 +119,14 @@ small dynamic blocks (theme code, reference in [`reference/blocks/`](reference/b
 Upstream, this would fit as native blocks: a **player block** in the Web Player plugin (today it only ships a
 block wrapping the shortcode, without episode picker) and a **template block** in the Publisher.
 
+### Languages
+
+couch-blog.de now has an English version (TranslatePress, `/en/`). The theme-side texts of the player follow the page
+language: sleep timer labels (`End of chapter`, screen reader texts), the copy button (`Copy cou.li/…`), share labels and
+the hint in the subscribe dialog (`html.cb-en` in [`reference/pwp-subscribe.css`](reference/pwp-subscribe.css)).
+The player's own strings (`Play episode`, `Share episode`) follow `navigator.language` – inside the player a
+`runtime.language` option (or taking `<html lang>` of the embedding page) would let sites match their page language.
+
 ## 7. Subscribe dialog
 
 | Desktop | Mobile | Night |
@@ -168,3 +176,4 @@ version uses the configured theme tokens.
    play button enough for keyboard users?
 9. A slot for site links in the tab bar (e.g. "Shownotes" to the episode page)?
 10. Blocks: would a native player block with episode picker (Web Player) and a template block (Publisher) be welcome as PRs?
+11. Language: should the player take the UI language from the embedding page (or a config option) instead of the browser?

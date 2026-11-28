@@ -14,6 +14,7 @@ window.cbSleep = function (d) {
 	var chap = '';
 	var fading = false;
 	var label = b.querySelector('.couch-sleep-label');
+	var en = /^en/i.test(document.documentElement.lang || '');
 	var chapter = function () {
 		var c = d.querySelector('.couch-now');
 		return c ? c.textContent.trim() : '';
@@ -22,16 +23,16 @@ window.cbSleep = function (d) {
 		b.classList.toggle('is-on', steps[i] !== 0);
 		if (!steps[i]) {
 			label.textContent = '';
-			b.setAttribute('aria-label', 'Schlaftimer: aus');
+			b.setAttribute('aria-label', en ? 'Sleep timer: off' : 'Schlaftimer: aus');
 		} else if (steps[i] < 0) {
-			label.textContent = 'Kapitelende';
-			b.setAttribute('aria-label', 'Schlaftimer: am Ende des Kapitels');
+			label.textContent = en ? 'End of chapter' : 'Kapitelende';
+			b.setAttribute('aria-label', en ? 'Sleep timer: at the end of the chapter' : 'Schlaftimer: am Ende des Kapitels');
 		} else {
 			var m = Math.floor(left / 60);
 			var s = Math.floor(left % 60);
 			label.textContent = m + ':' + (s < 10 ? '0' : '') + s;
 			var r = Math.max(1, Math.ceil(left / 60));
-			b.setAttribute('aria-label', 'Schlaftimer: noch ' + r + (r === 1 ? ' Minute' : ' Minuten'));
+			b.setAttribute('aria-label', en ? 'Sleep timer: ' + r + (r === 1 ? ' minute' : ' minutes') + ' left' : 'Schlaftimer: noch ' + r + (r === 1 ? ' Minute' : ' Minuten'));
 		}
 	};
 	var stop = function (ticks) {

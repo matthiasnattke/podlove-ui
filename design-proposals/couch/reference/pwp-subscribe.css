@@ -40,3 +40,5 @@ html.cb-night .list button[title="Copy Podcast Feed"]:hover { background: #F3A06
 html.cb-night .list ul li a span:first-child { display: grid; place-items: center; width: 36px !important; height: 36px; border-radius: 10px; background: #E8EEF5; }
 html.cb-night .list ul li a span:first-child img, html.cb-night .list ul li a span:first-child svg { width: 26px; height: 26px; }
 html.cb-night .list ul li a > svg { color: #E8EEF5; opacity: .6; }
+/* Englische Fassung (/en/) */
+html.cb-en .list h1::after { content: "Pick your podcast app – new episodes will arrive automatically."; }
