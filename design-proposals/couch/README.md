@@ -98,7 +98,28 @@ volume is restored; "end of chapter" pauses as soon as the next chapter starts. 
 time via `aria-label`. Reference implementation from outside the player: [`reference/pwp-sleep.js`](reference/pwp-sleep.js)
 – inside the player it would be a small `sleep-timer` component using the playback state of the store.
 
-## 6. Subscribe dialog
+## 6. Blocks instead of shortcodes
+
+On couch-blog.de everything is built from blocks now – templates, pages and posts. For Podlove that meant four
+small dynamic blocks (theme code, reference in [`reference/blocks/`](reference/blocks/)):
+
+| Block | What it does |
+|---|---|
+| **Podcast player** (`couchblog/podcast-player`) | Web Player for one episode, usable on any page or post. The episode is picked from a list in the sidebar; empty = the episode of the current page, otherwise the latest. |
+| **Episode head** (`couchblog/podcast-head`) | Head of an episode page (show, title, date) as a container; the player block sits inside it as an inner block. |
+| **Podlove template** (`couchblog/podlove-template`) | Renders a Publisher template (`[podlove-template id="…"]`), chosen from a list – e.g. “Im Gespräch” with the episode's contributors. |
+| **Subscribe** (`couchblog/subscribe`) | The subscribe button as a block. |
+
+- All blocks are server-rendered; the editor shows the same output via `ServerSideRender` and only adds fields
+  (text, textarea or select) and `InnerBlocks` for containers. No build step.
+- The player script does not run inside the editor, so the player block shows a preview card (cover + title).
+- Existing content was migrated from shortcode blocks to these blocks with identical front-end HTML
+  (checked by diffing the live pages before and after).
+
+Upstream, this would fit as native blocks: a **player block** in the Web Player plugin (today it only ships a
+block wrapping the shortcode, without episode picker) and a **template block** in the Publisher.
+
+## 7. Subscribe dialog
 
 | Desktop | Mobile | Night |
 |---|---|---|
@@ -116,7 +137,7 @@ Ported in this branch (`apps/subscribe-button`):
 The screenshots show the theme version on Web Player 5.13 (where the colours are fixed in CSS); the ported
 version uses the configured theme tokens.
 
-## 7. What is in this branch
+## 8. What is in this branch
 
 | Change | Where | State |
 |---|---|---|
@@ -128,12 +149,13 @@ version uses the configured theme tokens.
 | Night mode, moonlit cover, growing cover, tap to play | `reference/pwp-couch.css`, `reference/theme-glue.js` | reference only |
 | Line icons, link tab | `reference/pwp-couch.html` | reference only |
 | Sleep timer | `reference/pwp-sleep.js`, `reference/pwp-couch.html` | reference only |
+| Podlove blocks (player, episode head, template, subscribe) | `reference/blocks/` | reference only |
 | Original theme template and CSS | `design-proposals/couch/reference/` | reference only |
 
 `pnpm --filter @podlove/subscribe-button build` and `pnpm --filter @podlove/player build` succeed
 (Node 22, pnpm 8). Not yet checked visually in Histoire.
 
-## 8. Open questions
+## 9. Open questions
 
 1. Is a new variant (`cover`) welcome, or should the XL template evolve instead?
 2. Should tab triggers get an official label slot/prop (the template currently puts text into the trigger slot)?
@@ -145,3 +167,4 @@ version uses the configured theme tokens.
 8. Cover as play target: fine for touch, but should it also get `role="button"` and keyboard focus, or is the
    play button enough for keyboard users?
 9. A slot for site links in the tab bar (e.g. "Shownotes" to the episode page)?
+10. Blocks: would a native player block with episode picker (Web Player) and a template block (Publisher) be welcome as PRs?
