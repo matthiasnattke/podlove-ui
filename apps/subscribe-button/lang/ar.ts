@@ -1,5 +1,6 @@
 export default {
   SUBSCRIBE: 'متابعة',
+  SUBSCRIBE_HINT: 'اختر تطبيق البودكاست – وستصلك الحلقات الجديدة تلقائيًا.',
   BACK_TO_LIST: 'العودة إلى الشاشة الرئيسية',
   FINISH_SCREEN: {
     REDIRECT_MESSAGE: "يتم إيصالك الآن. في حال لم تتم إعادة توجيهك، ",

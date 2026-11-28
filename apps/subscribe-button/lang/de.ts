@@ -1,5 +1,6 @@
 export default {
   SUBSCRIBE: 'Abonnieren bei',
+  SUBSCRIBE_HINT: 'Wähle deine Podcast-App – neue Folgen kommen dann von selbst.',
   BACK_TO_LIST: 'Zurück zur Übersicht',
   FINISH_SCREEN: {
     REDIRECT_MESSAGE: 'Sie werden gerade verbunden. Sollten Sie nicht weitergeleitet werden, ',

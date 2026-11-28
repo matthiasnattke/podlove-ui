@@ -1,5 +1,6 @@
 export default {
   SUBSCRIBE: "S'Abonner à",
+  SUBSCRIBE_HINT: 'Choisissez votre application de podcast – les nouveaux épisodes arriveront automatiquement.',
   BACK_TO_LIST: "Retour à l'aperçu",
   FINISH_SCREEN: {
     REDIRECT_MESSAGE: "You're being connected now. If you are not forwarded, ",

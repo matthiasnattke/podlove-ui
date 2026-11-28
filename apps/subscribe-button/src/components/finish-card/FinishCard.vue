@@ -26,12 +26,12 @@
     </div>
   </div>
   <div class="podlove-subscribe-button--finish-card" v-else>
-    <div class="mb-4">
+    <div class="mb-4 text-gray-600">
       {{ t('FINISH_SCREEN.COPY_MESSAGE') }}
     </div>
     <a
       :href="state.feed"
-      class="underline mb-6 block truncate"
+      class="mb-5 block truncate px-4 py-3 rounded-xl bg-gray-100 font-mono text-sm font-semibold"
       rel="noopener"
       :aria-label="t('A11Y.FEED')"
       target="_blank"
@@ -46,7 +46,7 @@
     >
       <button
         :title="t('A11Y.COPY_FEED')"
-        class="podlove-subscribe-button--finish-card--tooltip-button py-2 px-4 rounded-sm text-sm font-bold"
+        class="podlove-subscribe-button--finish-card--tooltip-button h-11 px-6 rounded-full font-bold"
       >
         {{ t('FINISH_SCREEN.COPY_URL') }}
       </button>

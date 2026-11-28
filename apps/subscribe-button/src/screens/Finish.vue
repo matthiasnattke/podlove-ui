@@ -1,15 +1,37 @@
 <template>
-  <div class="podlove-subscribe-button--finish p-6 mobile:p-4 mobile:text-xl max-w-xl w-full max-h-full bg-white text-gray-900">
-    <div class="mb-6 mobile:mb-4 flex justify-between items-center rounded-sm">
-      <button class="text-xl flex items-center" :title="t('A11Y.BACK')" @click="back">
-        <arrow-to-left-icon class="mr-2" />
+  <div
+    class="
+      podlove-subscribe-button--finish
+      m-6
+      p-7
+      mobile:p-5
+      max-w-lg
+      w-full
+      max-h-full
+      bg-white
+      text-gray-900
+      rounded-3xl
+      shadow-2xl
+    "
+  >
+    <div class="mb-5 flex justify-between items-center gap-4">
+      <button
+        class="podlove-subscribe-button--round flex items-center gap-2 h-10 pl-3 pr-4 rounded-full bg-gray-100 font-bold transition-colors"
+        :title="t('A11Y.BACK')"
+        @click="back"
+      >
+        <arrow-to-left-icon />
         <span>{{ t('BACK_TO_LIST') }}</span>
       </button>
-      <button :title="t('A11Y.CLOSE')" @click="close">
+      <button
+        class="podlove-subscribe-button--round flex-none w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 transition-colors"
+        :title="t('A11Y.CLOSE')"
+        @click="close"
+      >
         <close-icon />
       </button>
     </div>
-    <divider class="mb-6"></divider>
+    <div class="h-px bg-gray-200 mb-5"></div>
     <finish-card class="text-base" />
   </div>
 </template>

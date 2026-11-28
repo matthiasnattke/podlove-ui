@@ -1,0 +1,26 @@
+/* Wird in das Abonnieren-Fenster des Podlove Web Players 5 geladen (eigener iFrame über der Seite):
+   weicher Hintergrund, große runde Karte, Apps als Kacheln, Feed-Adresse zum Kopieren. */
+.list { background: rgba(14, 36, 64, .55) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.list > div { box-sizing: border-box; max-width: 540px !important; margin: 16px !important; padding: 28px !important; border-radius: 24px !important; background: #fff !important; color: #0E2440; box-shadow: 0 30px 80px rgba(14, 36, 64, .35); }
+.list h1 { font-size: 24px !important; letter-spacing: -.02em; color: #0E2440; }
+.list h1::after { content: "Wähle deine Podcast-App – neue Folgen kommen dann von selbst."; display: block; margin-top: 6px; font: 400 15px/1.4 "Bricolage Grotesque", system-ui, sans-serif; color: #4C5E75; letter-spacing: 0; }
+.list button[title="Close"] { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #EEF3F8; color: #1E3F66; transition: background .2s, color .2s; }
+.list button[title="Close"]:hover { background: #1E3F66; color: #fff; }
+.list button[title="Close"] svg { width: 16px; height: 16px; }
+.list .divider { height: 1px !important; background: rgba(14, 36, 64, .1) !important; background-image: none !important; margin-bottom: 18px !important; }
+/* Apps als Kacheln */
+.list ul { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+.list ul li { width: auto !important; margin: 0 !important; }
+.list ul li a { gap: 12px; height: 60px; padding: 0 16px !important; border-radius: 16px !important; background: #F1F6FB; color: #1E3F66; font-size: 15.5px; transition: background .2s, transform .2s; }
+.list ul li a:hover { background: #E2ECF7 !important; transform: translateY(-1px); }
+.list ul li a span:first-child { width: 30px !important; margin: 0 !important; }
+.list ul li a img { width: 30px; height: 30px; border-radius: 8px; }
+.list ul li a > svg { margin-left: auto; width: 16px; opacity: .45; }
+/* RSS: Feed-Adresse zum Kopieren */
+.list button[title^="Go back"] { gap: 8px; height: 40px; padding: 0 16px 0 10px; border-radius: 999px; background: #EEF3F8; color: #1E3F66; font-size: 15px !important; font-weight: 650; }
+.list button[title^="Go back"] svg { width: 18px; height: 18px; }
+.list .text-base > div:first-child { color: #4C5E75; font-size: 15px; }
+.list a[aria-label="Podcast Feed"] { display: block; margin-bottom: 16px !important; padding: 14px 16px; border-radius: 14px; background: #F1F6FB; color: #1E3F66; font: 600 14px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-decoration: none !important; }
+.list button[title="Copy Podcast Feed"] { height: 46px; padding: 0 24px !important; border-radius: 999px !important; background: #1E3F66 !important; font-size: 15px !important; }
+.list button[title="Copy Podcast Feed"]:hover { background: #E2611B !important; }
+@media (max-width: 520px) { .list > div { padding: 22px !important; border-radius: 20px !important; } .list ul { grid-template-columns: 1fr; } }

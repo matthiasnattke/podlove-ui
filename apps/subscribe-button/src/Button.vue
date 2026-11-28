@@ -6,7 +6,7 @@
         ref="root"
         v-click-outside="close"
         class="
-          bg-gray-900 bg-opacity-75
+          bg-gray-900 bg-opacity-60 backdrop-blur-sm
           p-6
           fixed
           inset-0

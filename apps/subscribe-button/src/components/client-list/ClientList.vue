@@ -1,24 +1,39 @@
 <template>
-  <ul class="podlove-subscribe-button--client-list flex mobile:flex-col tablet:flex-row flex-wrap w-full">
+  <ul class="podlove-subscribe-button--client-list grid tablet:grid-cols-2 mobile:grid-cols-1 gap-3 w-full">
     <li
       v-for="(entry, index) in state.clients"
       :key="index"
-      class="block mb-2 mobile:w-full tablet:w-1/2"
+      class="block"
       :aria-label="t('A11Y.CLIENT', entry)"
     >
       <a
-        class="flex items-center w-full p-2 hover:bg-gray-200 rounded-sm cursor-pointer font-bold"
+        class="
+          podlove-subscribe-button--client
+          flex
+          items-center
+          gap-3
+          w-full
+          h-16
+          px-4
+          rounded-2xl
+          bg-gray-100
+          hover:bg-gray-200
+          cursor-pointer
+          font-bold
+          transition
+          hover:-translate-y-px
+        "
         rel="noopener"
         target="_blank"
         :style="state.font"
         :href="entry.rss ? null : entry.link"
         @click="onClick(entry)"
       >
-        <span class="block w-6 mr-2">
-          <img v-if="entry.icon" aria-hidden="true" :src="entry.icon" />
+        <span class="block flex-none w-8">
+          <img v-if="entry.icon" class="w-8 h-8 rounded-lg" aria-hidden="true" :src="entry.icon" />
         </span>
-        <span class="mr-2">{{ entry.title }}</span>
-        <arrow-to-right-icon />
+        <span>{{ entry.title }}</span>
+        <arrow-to-right-icon class="ml-auto opacity-50" />
       </a>
     </li>
   </ul>
