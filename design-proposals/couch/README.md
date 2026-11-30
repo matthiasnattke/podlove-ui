@@ -145,7 +145,25 @@ Ported in this branch (`apps/subscribe-button`):
 The screenshots show the theme version on Web Player 5.13 (where the colours are fixed in CSS); the ported
 version uses the configured theme tokens.
 
-## 8. What is in this branch
+## 8. Podlove mark and Apple Podcasts
+
+![Player with the Podlove mark in the top-right corner](player-podlove-mark.png)
+
+- **Podlove mark in the player card.** A small Podlove mark (15 × 23 px, drawn as SVG after the logo: dark
+  portrait tile, heart on top, ring below) sits in the free top-right corner of the player card. It is quiet
+  (45 % opacity, full on hover/focus), links to podlove.org and carries “Player by Podlove” as `title` and
+  screen-reader text. It credits the project without competing with cover, title or controls.
+  Markup and CSS: `reference/pwp-credit.html`, `reference/pwp-credit.css`.
+- **Apple Podcasts goes to the show.** The `apple-podcasts` client gets the show's Apple ID as `service`
+  (`{ "id": "apple-podcasts", "service": "6840950108" }`). The link then opens the show page in the
+  Podcasts app (universal link) instead of the “copy URL” panel. Without an ID the dialog currently falls back to
+  the copy panel; a `podcast://<feed>` link would be a friendlier fallback on Apple devices.
+- **RSS tile optional.** The site leaves out the `rss` client – the feed address is offered elsewhere on the
+  page – so the dialog only lists apps.
+- **Related Publisher bug:** the Publisher stores the iTunes feed ID as `INT`. Current Apple IDs have ten digits
+  and are silently capped at 2147483647 (wrong `atom:link rel="me"` and subscribe links); to be reported separately.
+
+## 9. What is in this branch
 
 | Change | Where | State |
 |---|---|---|
@@ -158,12 +176,14 @@ version uses the configured theme tokens.
 | Line icons, link tab | `reference/pwp-couch.html` | reference only |
 | Sleep timer | `reference/pwp-sleep.js`, `reference/pwp-couch.html` | reference only |
 | Podlove blocks (player, episode head, template, subscribe) | `reference/blocks/` | reference only |
+| Podlove mark in the player card | `reference/pwp-credit.html`, `reference/pwp-credit.css` | reference only |
+| Apple Podcasts client with `service` (Apple ID), no RSS tile | player config (site) | reference only |
 | Original theme template and CSS | `design-proposals/couch/reference/` | reference only |
 
 `pnpm --filter @podlove/subscribe-button build` and `pnpm --filter @podlove/player build` succeed
 (Node 22, pnpm 8). Not yet checked visually in Histoire.
 
-## 9. Open questions
+## 10. Open questions
 
 1. Is a new variant (`cover`) welcome, or should the XL template evolve instead?
 2. Should tab triggers get an official label slot/prop (the template currently puts text into the trigger slot)?
@@ -177,3 +197,5 @@ version uses the configured theme tokens.
 9. A slot for site links in the tab bar (e.g. "Shownotes" to the episode page)?
 10. Blocks: would a native player block with episode picker (Web Player) and a template block (Publisher) be welcome as PRs?
 11. Language: should the player take the UI language from the embedding page (or a config option) instead of the browser?
+12. Would a small Podlove mark in the player (as shown) be welcome as an optional, official element?
+13. Subscribe dialog: fall back to `podcast://<feed>` for Apple Podcasts when no Apple ID is set, instead of the copy panel?
