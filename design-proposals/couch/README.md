@@ -161,7 +161,7 @@ version uses the configured theme tokens.
 - **RSS tile optional.** The site leaves out the `rss` client – the feed address is offered elsewhere on the
   page – so the dialog only lists apps.
 - **Related Publisher bug:** the Publisher stores the iTunes feed ID as `INT`. Current Apple IDs have ten digits
-  and are silently capped at 2147483647 (wrong `atom:link rel="me"` and subscribe links); to be reported separately.
+  and are silently capped at 2147483647 (wrong `atom:link rel="me"` and subscribe links) – reported in podlove/podlove-publisher#1612, fix in podlove/podlove-publisher#1613.
 
 ## 9. What is in this branch
 
