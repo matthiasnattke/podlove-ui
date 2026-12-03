@@ -1,0 +1,49 @@
+<root data-test="player--couch" style="min-width:260px">
+  <div class="couch-stack tablet:px-6 tablet:pt-8 mobile:px-4 mobile:pt-6 flex flex-col items-center">
+    <div class="couch-poster">
+      <poster class="overflow-hidden"></poster>
+      <div class="couch-sub"><subscribe-button></subscribe-button></div>
+    </div>
+    <div class="couch-now text-center truncate">
+      <current-chapter class="text-sm"></current-chapter>
+    </div>
+    <div class="flex items-center justify-center couch-controls">
+      <chapter-previous class="mx-1 block"></chapter-previous>
+      <step-backward class="mx-1 block"></step-backward>
+      <play-button class="mx-3 block" :label="$t('PLAYER.PLAY_EPISODE')"></play-button>
+      <step-forward class="mx-1 block"></step-forward>
+      <chapter-next class="mx-1 block"></chapter-next>
+    </div>
+    <div class="couch-progress flex w-full">
+      <progress-bar></progress-bar>
+    </div>
+    <div class="couch-progress flex w-full items-center -mt-2">
+      <div class="couch-side text-left">
+        <timer-current class="text-sm"></timer-current>
+      </div>
+      <div class="couch-mid flex justify-center items-center">
+        <speed-control class="flex items-center"></speed-control>
+        <button class="couch-sleep" type="button" title="Schlaftimer" aria-label="Schlaftimer: aus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg><span class="couch-sleep-label"></span></button>
+      </div>
+      <div class="couch-side text-right">
+        <timer-duration class="text-sm"></timer-duration>
+      </div>
+    </div>
+    <divider class="w-full mt-5 mb-4"></divider>
+    <div class="couch-tabs flex">
+      <tab-trigger tab="chapters"><svg class="couch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6H20M9.5 12H20M9.5 18H20"/><circle cx="4.75" cy="6" r="1.1" fill="currentColor"/><circle cx="4.75" cy="12" r="1.1" fill="currentColor"/><circle cx="4.75" cy="18" r="1.1" fill="currentColor"/></svg><span class="couch-tab-label">Kapitel</span></tab-trigger>
+      <tab-trigger tab="transcripts"><svg class="couch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.6 7.1L4 19.8l1.2-4.4a8 8 0 1 1 15.3-3.9Z"/><path d="M9 10h7M9 13.5h4.5"/></svg><span class="couch-tab-label">Transkript</span></tab-trigger>
+      <!--cb-shownotes-->
+      <tab-trigger tab="share"><svg class="couch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7.75 7.75 12 3.5l4.25 4.25"/><path d="M5 11.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7.5"/></svg><span class="couch-tab-label">Teilen</span></tab-trigger>
+      <tab-trigger tab="files"><svg class="couch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7.75 10.25 12 14.5l4.25-4.25"/><path d="M4 16.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2.5"/></svg><span class="couch-tab-label couch-tab-long">Herunterladen</span><span class="couch-tab-label couch-tab-short">Download</span></tab-trigger>
+    </div>
+  </div>
+  <div class="w-full relative overflow-hidden mt-4">
+    <tab name="chapters"><tab-chapters></tab-chapters></tab>
+    <tab name="transcripts"><tab-transcripts></tab-transcripts></tab>
+    <tab name="share"><tab-share></tab-share></tab>
+    <tab name="files"><tab-files></tab-files></tab>
+    <tab-overflow></tab-overflow>
+  </div>
+  <error></error>
+</root>

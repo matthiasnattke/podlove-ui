@@ -1,0 +1,157 @@
+/* Wird in den iFrame des Podlove Web Players 5 geladen und ergänzt die Vorlage pwp-couch.html:
+   großes Cover, aktuelles Kapitel, beschriftete Reiter als Knöpfe. */
+.couch-stack { width: 100%; box-sizing: border-box; }
+/* Cover wie eine glänzende Hülle: tiefer Schatten mit warmem Schein, Lichtkante, Reflex beim Darüberfahren. */
+.couch-poster { position: relative; width: 300px; max-width: 72vw; margin: 4px 0 22px; border-radius: 18px; box-shadow: 0 2px 4px rgba(14, 36, 64, .12), 0 22px 44px -10px rgba(14, 36, 64, .45), 0 46px 70px -34px rgba(226, 97, 27, .45); --cb-s: .95; transform: scale(var(--cb-s)); transition: transform .7s cubic-bezier(.34, 1.45, .5, 1), box-shadow .7s; }
+.couch-poster [data-test=poster] { border-radius: 18px; overflow: hidden; }
+.couch-poster img { width: 100%; height: auto; max-height: none !important; display: block; }
+.couch-poster::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 18px; pointer-events: none; background: linear-gradient(125deg, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .1) 24%, rgba(255, 255, 255, 0) 42%), linear-gradient(to top, rgba(0, 0, 0, .12), rgba(0, 0, 0, 0) 32%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4); }
+.couch-poster::before { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: 18px; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .5) 50%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: 160% 0; transition: background-position 1.1s ease; }
+.couch-poster:hover { transform: translateY(-4px) scale(var(--cb-s)); box-shadow: 0 2px 4px rgba(14, 36, 64, .12), 0 30px 56px -12px rgba(14, 36, 64, .5), 0 56px 80px -34px rgba(226, 97, 27, .5); }
+.couch-poster:hover::before { background-position: -60% 0; }
+.couch-progress { max-width: 600px; }
+.couch-now { width: 100%; max-width: 600px; }
+/* Abonnieren (Podlove Subscribe Button) als Glas-Pille unten mittig auf dem Cover. */
+.couch-sub { position: absolute; left: 50%; bottom: 16px; z-index: 4; transform: translateX(-50%); }
+.couch-sub [data-test=subscribe-button] { height: 40px !important; gap: 8px; padding: 0 18px 0 14px !important; border: 1px solid rgba(255, 255, 255, .7) !important; border-radius: 999px !important; background: rgba(255, 255, 255, .82) !important; color: #1E3F66 !important; font-size: 14.5px !important; font-weight: 650 !important; white-space: nowrap; -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4); box-shadow: 0 8px 22px rgba(14, 36, 64, .28); transition: background .2s, color .2s, transform .2s; }
+.couch-sub [data-test=subscribe-button]:hover { background: #1E3F66 !important; border-color: #1E3F66 !important; color: #fff !important; transform: translateY(-1px); }
+.couch-sub [data-test=subscribe-button] svg { width: 13px; height: 13px; }
+.couch-now { min-height: 22px; margin-bottom: 10px; }
+.couch-now span { font: 650 15px/1.3 "Bricolage Grotesque", system-ui, sans-serif !important; color: #E2611B !important; }
+.couch-controls { margin-bottom: 6px; }
+.couch-tabs { flex-wrap: wrap; justify-content: center !important; gap: 12px; padding-bottom: 6px; }
+/* Reiter wie die Knöpfe unter dem Player („Abonnieren“): weiße Pille, Schatten, gleiche Schrift. */
+.couch-tabs .couch-tab-link { display: inline-flex; align-items: center; height: 48px; padding: 0 22px 0 18px; border-radius: 999px; background: #fff; border: 1.5px solid #fff; color: #1E3F66; text-decoration: none; box-sizing: border-box; box-shadow: 0 6px 18px rgba(20, 45, 80, .14); transition: background .2s, border-color .2s, color .2s; }
+.couch-tab-inner { display: flex; align-items: center; gap: 8px; }
+.couch-tabs .couch-ico { width: 20px; height: 20px; flex: none; }
+.couch-tabs .couch-tab-link:hover { background: #1E3F66; border-color: #1E3F66; color: #fff; }
+.couch-tabs .couch-tab-link:focus-visible { outline: 2px solid #E2611B; outline-offset: 3px; }
+.couch-tabs [role=tab][id^=trigger-] { width: auto !important; height: 48px !important; display: inline-flex !important; align-items: center; gap: 10px; padding: 0 22px 0 18px !important; border-radius: 999px; background: #fff; border: 1.5px solid #fff; color: #1E3F66; box-shadow: 0 6px 18px rgba(20, 45, 80, .14); transition: background .2s, border-color .2s, color .2s; }
+.couch-tabs [role=tab][id^=trigger-] > span { position: static !important; display: flex !important; color: inherit !important; }
+.couch-tabs [role=tab][id^=trigger-] > span:not(:first-child):not(.couch-tab-label) { display: none !important; }
+.couch-tabs [role=tab][id^=trigger-] svg { width: 20px; height: 20px; }
+.couch-tab-label { font: 650 15px/20px "Bricolage Grotesque", system-ui, sans-serif; white-space: nowrap; }
+.couch-tabs [role=tab][id^=trigger-] > span:first-child { align-items: center; gap: 8px; }
+.couch-tabs [role=tab][id^=trigger-] .couch-tab-short, .couch-tab-link .couch-tab-short { display: none !important; }
+.couch-tabs [role=tab][id^=trigger-]:hover, .couch-tabs [role=tab][id^=trigger-][aria-selected=true] { background: #1E3F66; border-color: #1E3F66; color: #fff; }
+.couch-tabs [role=tab][id^=trigger-]:focus-visible { outline: 2px solid #E2611B; outline-offset: 3px; }
+/* Handy: runder Abspielknopf ohne Text, kompakte Steuerung, Reiter als Leiste mit vier gleich breiten Knöpfen. */
+@media (max-width: 560px) {
+  .couch-poster { width: 240px; margin-bottom: 18px; }
+  .couch-controls { gap: 2px; margin-bottom: 10px; }
+  .couch-controls > button { margin: 0 6px !important; }
+  .couch-controls .play-button { margin: 0 10px !important; }
+  .couch-controls .play-button .wrapper { width: 64px !important; height: 64px !important; border-radius: 50% !important; }
+  .couch-controls .play-button .wrapper > span { padding: 0 !important; margin: 0 !important; }
+  .couch-controls [data-test=play-button--label] { display: none !important; }
+  .couch-tabs { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; width: 100%; }
+  .couch-tabs:has(.couch-tab-link) .couch-tab-label { font-size: 11px; letter-spacing: -.01em; }
+  .couch-tabs .couch-tab-link { justify-content: center; height: 62px; padding: 0 2px; border-radius: 16px; }
+  .couch-tab-inner { flex-direction: column; gap: 4px; }
+  .couch-tab-link .couch-tab-long { display: none !important; }
+  .couch-tab-link .couch-tab-short { display: inline !important; }
+  .couch-tabs [role=tab][id^=trigger-] { justify-content: center; height: 62px !important; padding: 0 2px !important; border-radius: 16px; }
+  .couch-tabs [role=tab][id^=trigger-] > span:first-child { flex-direction: column; align-items: center; gap: 4px; }
+  .couch-tab-label { font-size: 12px; }
+  .couch-tabs [role=tab][id^=trigger-] .couch-tab-long { display: none !important; }
+  .couch-tabs [role=tab][id^=trigger-] .couch-tab-short { display: inline !important; }
+  .couch-sub [data-test=subscribe-button] { height: 36px !important; font-size: 13.5px !important; }
+}
+/* Beim Abspielen wächst das Cover federnd ein Stück und wirft einen tieferen Schatten, bei Pause sinkt es zurück.
+   Erkennungszeichen ist der Pause-Knopf, den der Player nur während der Wiedergabe zeigt. */
+.couch-stack:has(#play-button--pause) .couch-poster { --cb-s: 1.05; box-shadow: 0 4px 8px rgba(14, 36, 64, .14), 0 30px 60px -12px rgba(14, 36, 64, .5), 0 60px 90px -34px rgba(226, 97, 27, .55); }
+html.cb-night .couch-stack:has(#play-button--pause) .couch-poster { box-shadow: 0 4px 8px rgba(0, 0, 0, .3), 0 34px 70px -14px rgba(0, 0, 0, .75), 0 0 120px -10px rgba(150, 190, 245, .6); }
+@media (prefers-reduced-motion: reduce) { .couch-tabs [role=tab][id^=trigger-], .couch-poster, .couch-poster::before { transition: none; } .couch-poster:hover { transform: scale(var(--cb-s)); } }
+
+/* Ansichten hinter den Reitern: helle, abgerundete Karte statt dunkelblauer Fläche. */
+.tab-body { color: #0E2440 !important; background: transparent !important; }
+.tab-content { background: #fff !important; margin: 6px 24px 24px; border-radius: 20px; border: 1px solid rgba(14, 36, 64, .06); box-shadow: 0 10px 30px rgba(20, 45, 80, .12); }
+[data-test=tab-title] { margin-bottom: 14px !important; }
+[data-test=tab-title] h1 { font-size: 20px !important; letter-spacing: -.01em; margin-bottom: 12px !important; }
+[data-test=tab-title] .border-dotted { border-style: solid !important; border-bottom-width: 1px !important; border-color: rgba(14, 36, 64, .1) !important; }
+[data-test=tab-title--close] { display: grid; place-items: center; width: 36px; height: 36px !important; margin-top: -6px !important; border-radius: 50%; background: #EEF3F8; color: #1E3F66; transition: background .2s, color .2s; }
+[data-test=tab-title--close]:hover { background: #1E3F66; color: #fff; }
+[data-test=tab-title--close] svg { width: 16px; height: 16px; }
+/* Kapitel */
+[data-test=tab-chapters--entry] { border-radius: 12px !important; padding: 3px 8px !important; margin: 0 -8px 2px !important; transition: background .15s; }
+[data-test=tab-chapters--entry]:hover { background: #F1F6FB; }
+[data-test=tab-chapters--entry] .title { font: 600 15px/1.35 "Bricolage Grotesque", system-ui, sans-serif; }
+[data-test=tab-chapters--entry] time { color: #4C5E75; font-size: 14px; }
+.chapter-progress-bar { height: 100%; border-radius: 10px; background-color: rgba(226, 97, 27, .12) !important; }
+/* Transkript */
+[data-test=tab-transcripts] .input { height: 44px; padding: 0 18px !important; border-radius: 999px !important; border: 1px solid rgba(14, 36, 64, .12); background: #F1F6FB !important; box-shadow: none !important; font-size: 15px !important; }
+[data-test=tab-transcripts] button.rounded-sm { border-radius: 999px !important; padding: 0 18px !important; height: 44px; border-color: rgba(14, 36, 64, .2) !important; font-weight: 600; }
+[data-test=tab-transcripts--entry] .transcript { font: 16px/1.65 Georgia, "Times New Roman", serif; color: #22324A; }
+/* Teilen: große, beschriftete Knöpfe */
+div:has(> [data-test=tab-share--channels]) { display: flex !important; justify-content: center !important; }
+[data-test=tab-share--channels] { justify-content: center !important; gap: 12px; }
+[data-test=tab-share--channels] a { flex-direction: row !important; gap: 10px; height: 48px; margin: 0 !important; padding: 0 20px 0 14px; border-radius: 999px; background: #F1F6FB; color: #1E3F66; font: 650 15px/1 "Bricolage Grotesque", system-ui, sans-serif; transition: background .2s; }
+[data-test=tab-share--channels] a:hover { background: #E2ECF7; }
+[data-test=tab-share--channels] .channel-icon { width: 26px; height: 26px; border: 0 !important; background: transparent !important; }
+[data-test=tab-share--channels--link] a::after { content: "Link kopieren"; }
+[data-test=tab-share--channels--whats-app] a::after { content: "WhatsApp"; }
+[data-test=tab-share--channels--mail] a::after { content: "E-Mail"; }
+/* „Aktuelle Position teilen“ als großer Schalter, die ganze Pille ist klickbar. */
+div:has(> [data-test=tab-share--playtime]) { display: flex; justify-content: center; margin: 6px 0 4px !important; }
+[data-test=tab-share--playtime] { position: relative; display: inline-flex !important; align-items: center; gap: 12px; margin: 0 !important; padding: 10px 18px 10px 12px; border-radius: 999px; background: #F1F6FB; color: #1E3F66; font: 600 14.5px/1.3 "Bricolage Grotesque", system-ui, sans-serif; cursor: pointer; transition: background .2s; }
+[data-test=tab-share--playtime]:hover { background: #E2ECF7; }
+[data-test=tab-share--playtime] > span:first-child { flex: none; width: 44px !important; height: 26px !important; margin: 0 !important; border: 0 !important; border-radius: 999px !important; background: #C3D1E0 !important; transition: background .2s; }
+[data-test=tab-share--playtime] > span:first-child::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(14, 36, 64, .3); transition: transform .2s; }
+[data-test=tab-share--playtime] > span:first-child svg { display: none; }
+[data-test=tab-share--playtime] input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+[data-test=tab-share--playtime] > span:first-child:has(svg), [data-test=tab-share--playtime]:has(input:checked) > span:first-child { background: #2E7D4F !important; }
+[data-test=tab-share--playtime] > span:first-child:has(svg)::after, [data-test=tab-share--playtime]:has(input:checked) > span:first-child::after { transform: translateX(18px); }
+[data-test=tab-share--playtime] [data-test=input-checkbox--label] { height: auto !important; line-height: 1.3 !important; }
+/* Herunterladen: Kacheln */
+[data-test=tab-files--download] { display: block; box-sizing: border-box; padding: 12px 16px; border-radius: 14px; background: #F1F6FB; color: inherit; text-decoration: none; transition: background .2s; }
+[data-test=tab-files--download]:hover { background: #E2ECF7; }
+@media (min-width: 561px) { [data-test=tab-files--download] { width: calc(50% - 6px) !important; margin: 0 12px 12px 0 !important; } [data-test=tab-files--download]:nth-child(2n) { margin-right: 0 !important; } }
+@media (max-width: 560px) { .tab-content { margin: 6px 12px 16px; } }
+
+/* Nachtmodus (Systemeinstellung dunkel oder Nachthimmel über der Seite): das Theme setzt html.cb-night im iFrame
+   und tauscht die Farb-Tokens des Players. Das Cover bleibt dasselbe Bild und bekommt nur Mondlicht:
+   kühler Schein statt warmem Schatten, feine helle Kante, eine Spur weniger Helligkeit. */
+html.cb-night .couch-poster { box-shadow: 0 2px 4px rgba(0, 0, 0, .3), 0 26px 56px -12px rgba(0, 0, 0, .7), 0 0 90px -14px rgba(150, 190, 245, .45); }
+html.cb-night .couch-poster:hover { box-shadow: 0 2px 4px rgba(0, 0, 0, .3), 0 34px 64px -14px rgba(0, 0, 0, .75), 0 0 110px -12px rgba(150, 190, 245, .55); }
+html.cb-night .couch-poster img { filter: brightness(.9) saturate(.94); }
+html.cb-night .couch-poster::after { background: linear-gradient(125deg, rgba(200, 222, 255, .28) 0%, rgba(200, 222, 255, .06) 26%, rgba(200, 222, 255, 0) 44%), linear-gradient(to top, rgba(6, 14, 30, .28), rgba(6, 14, 30, 0) 38%); box-shadow: inset 0 0 0 1px rgba(200, 222, 255, .28); }
+html.cb-night .couch-sub [data-test=subscribe-button] { background: rgba(12, 26, 48, .72) !important; border-color: rgba(200, 222, 255, .28) !important; color: #E8EEF5 !important; box-shadow: 0 8px 24px rgba(0, 0, 0, .45); }
+html.cb-night .couch-sub [data-test=subscribe-button]:hover { background: #9CC2F0 !important; border-color: #9CC2F0 !important; color: #0E2440 !important; }
+html.cb-night .couch-now span { color: #F3A06B !important; }
+html.cb-night .couch-tabs .couch-tab-link, html.cb-night .couch-tabs [role=tab][id^=trigger-] { background: rgba(255, 255, 255, .07); border-color: rgba(200, 222, 255, .16); color: #E8EEF5; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
+html.cb-night .couch-tabs .couch-tab-link:hover, html.cb-night .couch-tabs [role=tab][id^=trigger-]:hover, html.cb-night .couch-tabs [role=tab][id^=trigger-][aria-selected=true] { background: #9CC2F0; border-color: #9CC2F0; color: #0E2440; }
+html.cb-night .tab-body { color: #E8EEF5 !important; }
+html.cb-night .tab-content { background: #132743 !important; border-color: rgba(200, 222, 255, .1); box-shadow: 0 14px 36px rgba(0, 0, 0, .4); }
+html.cb-night [data-test=tab-title] .border-dotted { border-color: rgba(200, 222, 255, .14) !important; }
+html.cb-night [data-test=tab-title--close] { background: rgba(255, 255, 255, .08); color: #E8EEF5; }
+html.cb-night [data-test=tab-title--close]:hover { background: #9CC2F0; color: #0E2440; }
+html.cb-night [data-test=tab-chapters--entry]:hover { background: rgba(255, 255, 255, .06); }
+html.cb-night [data-test=tab-chapters--entry] time { color: #A9B9CC; }
+html.cb-night .chapter-progress-bar { background-color: rgba(243, 160, 107, .16) !important; }
+html.cb-night [data-test=tab-transcripts] .input { background: rgba(255, 255, 255, .06) !important; border-color: rgba(200, 222, 255, .16); color: #E8EEF5; }
+html.cb-night [data-test=tab-transcripts] button.rounded-sm { border-color: rgba(200, 222, 255, .3) !important; }
+html.cb-night [data-test=tab-transcripts--entry] .transcript { color: #D5DEE9; }
+html.cb-night [data-test=tab-share--channels] a, html.cb-night [data-test=tab-share--playtime], html.cb-night [data-test=tab-files--download] { background: rgba(255, 255, 255, .07); color: #E8EEF5; }
+html.cb-night [data-test=tab-share--channels] a:hover, html.cb-night [data-test=tab-share--playtime]:hover, html.cb-night [data-test=tab-files--download]:hover { background: rgba(255, 255, 255, .13); }
+html.cb-night [data-test=tab-share--playtime] > span:first-child { background: #4C5E75 !important; }
+html.cb-night [data-test=tab-share--playtime] > span:first-child:has(svg), html.cb-night [data-test=tab-share--playtime]:has(input:checked) > span:first-child { background: #3FA36B !important; }
+/* Antippen des Covers startet oder pausiert die Wiedergabe: Zeiger und ein kurzes Eindrücken als Rückmeldung. */
+.couch-poster { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.couch-poster:active { transform: scale(calc(var(--cb-s) - .03)); transition-duration: .15s; }
+.couch-sub { cursor: auto; }
+/* Schlaftimer neben dem Tempo: Mond-Pille, jeder Tipp schaltet weiter (aus, 15, 30, 45, 60 Min, Kapitelende). */
+.couch-side { flex: 1 1 0; min-width: 0; }
+.couch-mid { flex: none; gap: 8px; }
+.couch-sleep { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 7px; border: 1.5px solid #033E68; border-radius: 999px; background: transparent; color: #033E68; font: 700 12px/1 "Bricolage Grotesque", system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; transition: background .2s, color .2s; }
+.couch-sleep svg { width: 13px; height: 13px; flex: none; }
+.couch-sleep-label:empty { display: none; }
+.couch-sleep:hover { background: rgba(3, 62, 104, .1); }
+.couch-sleep.is-on { background: #033E68; color: #fff; }
+.couch-sleep.is-on svg { fill: currentColor; }
+.couch-sleep:focus-visible { outline: 2px solid #E2611B; outline-offset: 2px; }
+html.cb-night .couch-sleep { border-color: #9CC2F0; color: #9CC2F0; }
+html.cb-night .couch-sleep:hover { background: rgba(156, 194, 240, .14); }
+html.cb-night .couch-sleep.is-on { background: #9CC2F0; color: #0E2440; }
+/* Englische Fassung (/en/): eigene Beschriftungen auf Englisch. */
+html.cb-en [data-test=tab-share--channels--link] a::after { content: "Copy link"; }
+html.cb-en [data-test=tab-share--channels--mail] a::after { content: "Email"; }

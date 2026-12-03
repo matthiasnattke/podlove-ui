@@ -29,3 +29,14 @@ const theme = mapState({
   --podlove-subscribe-button--divider--color: v-bind('theme.shadeBase')
 }
 </style>
+
+<style lang="postcss">
+.podlove-subscribe-button--round:hover {
+  background: v-bind('theme.brandDark');
+  color: v-bind('theme.alt');
+}
+
+.podlove-subscribe-button--client:hover {
+  color: v-bind('theme.brandDark');
+}
+</style>

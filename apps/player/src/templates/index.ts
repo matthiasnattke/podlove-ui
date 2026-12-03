@@ -10,6 +10,8 @@ export default async (type = '') => {
       return await import('./variant-l.html?raw').then(defaultExport);
     case 'M':
       return await import('./variant-m.html?raw').then(defaultExport);
+    case 'COVER':
+      return await import('./variant-cover.html?raw').then(defaultExport);
     default:
       return null;
   }

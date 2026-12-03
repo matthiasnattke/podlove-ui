@@ -1,0 +1,6 @@
+/* Podlove mark in the top-right corner of the player card: small, quiet, links to the project. */
+.cb-pod-player { position: relative; }
+.cb-pod-player > .cb-pwp-credit { position: absolute; top: 16px; right: 18px; z-index: 2; margin: 0; line-height: 0; }
+.cb-pwp-credit a { display: inline-block; opacity: .45; transition: opacity .2s, transform .2s; }
+.cb-pwp-credit a:hover, .cb-pwp-credit a:focus-visible { opacity: 1; transform: translateY(-1px); }
+.cb-pwp-credit svg { display: block; }
